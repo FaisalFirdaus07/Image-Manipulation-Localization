@@ -58,8 +58,8 @@ datasets belong to their owners, and each checkpoint is larger than GitHub's
 Tested on Windows 11 with Python 3.11 and an NVIDIA GPU (CUDA 12.4).
 
 ```powershell
-git clone <repository URL>
-cd <repository folder>
+git clone https://github.com/FaisalFirdaus07/Image-Manipulation-Localization.git
+cd Image-Manipulation-Localization
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
