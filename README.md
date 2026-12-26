@@ -49,9 +49,9 @@ background.
     └── stage3/                     dual_unet_old, dual_unet_balanced
 ```
 
-`data/` and the model checkpoints (`*.pt`) are not in this repository. The
-datasets belong to their owners, and each checkpoint is larger than GitHub's
-100 MB file limit. The steps below recreate both.
+`data/` is not in this repository because the datasets belong to their owners. The
+trained `dual_unet` (recipe `balanced`) is on the [Releases page](https://github.com/FaisalFirdaus07/Image-Manipulation-Localization/releases).
+The steps below recreate the data and the other checkpoints.
 
 ## Installation
 
@@ -63,6 +63,18 @@ cd Image-Manipulation-Localization
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+
+### Trained model
+
+To use the web demo or `predict.py` without training, download the weights (146 MB)
+from the repository folder:
+
+```powershell
+curl.exe -L -o runs\stage3\dual_unet_balanced\best.pt https://github.com/FaisalFirdaus07/Image-Manipulation-Localization/releases/download/v1.0/dual_unet_balanced.pt
+```
+
+Then go to step 3 (web demo) or step 4 (one photo). Steps 1 and 2 are only needed to
+train or test the models.
 
 ## How to run
 
@@ -106,8 +118,8 @@ To train or test one model only:
 ```
 
 Open http://127.0.0.1:7860, upload a photo and click **Analyse**. Images stay on
-the computer. The demo needs `runs/stage3/dual_unet_balanced/best.pt`, so train
-that model first.
+the computer. The demo needs `runs/stage3/dual_unet_balanced/best.pt`: download it
+as shown above, or train it in step 2.
 
 On Windows the terminal may show `ConnectionResetError: [WinError 10054]` when a
 browser tab is closed or refreshed. The demo keeps running.
